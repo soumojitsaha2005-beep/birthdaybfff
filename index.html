@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Birthday Surprise 💖</title>
+
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Segoe UI', sans-serif;
+            overflow: hidden;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            width: 320px;
+            box-shadow: 0 0 30px rgba(255, 0, 102, 0.4);
+            animation: pop 1s ease;
+        }
+
+        @keyframes pop {
+            0% { transform: scale(0.8); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            color: #ff0066;
+            margin-bottom: 10px;
+        }
+
+        input {
+            width: 90%;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #ccc;
+            margin-top: 15px;
+            font-size: 16px;
+            outline: none;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 25px;
+            border: none;
+            border-radius: 25px;
+            background: #ff0066;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #e6005c;
+            transform: scale(1.05);
+        }
+
+        .message {
+            margin-top: 20px;
+            font-size: 18px;
+            color: #444;
+            display: none;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            color: red;
+            font-size: 20px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-700px); opacity: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+    <h1>🎂 Birthday Surprise 💖</h1>
+    <p>Enter your name 👇</p>
+
+    <input type="text" id="name" placeholder="Your Name">
+
+    <br>
+    <button onclick="wish()">Open Surprise 🎁</button>
+
+    <div class="message" id="message"></div>
+</div>
+
+<script>
+    function wish() {
+        let name = document.getElementById("name").value;
+
+        if (name === "") {
+            alert("Please enter your name 💕");
+            return;
+        }
+
+        let msg = `
+        🎉 Happy Birthday ${name}! 🎂<br>
+        Onek jaleachi, onek iritate korechi,and i dont know ke aata dawa thik hbe ke na but khub hardwork kore aata baneachi onek din ar mehnet ache aata te.... <br> 
+        Wishing u a very happy birthday..<br>
+        You deserve some birthdays deserve a little extra warmth... 💖<br>
+        May your days be soft, your dreams be kind, and may someone always silently wish for your happiness... 🌸<br>
+        warm regards somo...
+        `;
+
+        let messageDiv = document.getElementById("message");
+        messageDiv.innerHTML = msg;
+        messageDiv.style.display = "block";
+
+        createHearts();
+    }
+
+    function createHearts() {
+        for (let i = 0; i < 20; i++) {
+            let heart = document.createElement("div");
+            heart.innerHTML = "❤️";
+            heart.className = "heart";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+    }
+</script>
+
+</body>
+</html>
